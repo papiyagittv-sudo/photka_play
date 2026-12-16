@@ -1,5 +1,5 @@
 name: photka_play
-description: Photka Play Video Streaming App.
+description: Photka Play Video Streaming Platform.
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -20,6 +20,9 @@ dev_dependencies:
 flutter_launcher_icons:
   android: true
   ios: true
+  web:
+    generate: true
+    image_path: "image_93b83dc6.jpg"
   image_path: "image_93b83dc6.jpg"
 
 flutter:
