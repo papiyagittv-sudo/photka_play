@@ -1,15 +1,17 @@
 workflows:
   android-workflow:
-    name: Photka Play Android Build
+    name: Photka Play Multi-Platform Build
     max_build_duration: 60
     scripts:
-      - name: Create Android platform files
-        script: flutter create --platforms=android --project-name photka_play .
+      - name: Create Android, iOS and Web files
+        script: flutter create --platforms=android,ios,web --project-name photka_play .
       - name: Get Flutter packages
         script: flutter pub get
-      - name: Generate App Icon
+      - name: Generate App Icons
         script: dart run flutter_launcher_icons
-      - name: Build APK
+      - name: Build Android APK
         script: flutter build apk --release
+      - name: Build Web for PC
+        script: flutter build web --release
     artifacts:
       - build/app/outputs/flutter-apk/*.apk
