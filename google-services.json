@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1035954504063",
+    "project_id": "photka-play",
+    "storage_bucket": "photka-play.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1035954504063:android:842cce3d5da0a59a691a4a",
+        "android_client_info": {
+          "package_name": "com.example.photka_play"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBXFesFawap3E6IoArdhf77m9DHAtRAIP4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
