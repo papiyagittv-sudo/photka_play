@@ -5,13 +5,17 @@ workflows:
     scripts:
       - name: Create Android, iOS and Web files
         script: flutter create --platforms=android,ios,web --project-name photka_play .
+      - name: Setup Firebase Config
+        script: cp google-services.json android/app/google-services.json
+      - name: Configure Android Gradle for Firebase
+        script: |
+          sed -i 's/id "com.android.application"/id "com.android.application"\n    id "com.google.gms.google-services"/' android/app/build.gradle.kts || sed -i 's/id "com.android.application"/id "com.android.application"\n    id "com.google.gms.google-services"/' android/app/build.gradle
+          sed -i 's/plugins {/plugins {\n    id "com.google.gms.google-services" version "4.4.2" apply false/' android/settings.gradle.kts || sed -i 's/plugins {/plugins {\n    id "com.google.gms.google-services" version "4.4.2" apply false/' android/settings.gradle
       - name: Get Flutter packages
         script: flutter pub get
       - name: Generate App Icons
         script: dart run flutter_launcher_icons
       - name: Build Android APK
         script: flutter build apk --release
-      - name: Build Web for PC
-        script: flutter build web --release
     artifacts:
-      - build/app/outputs/flutter-apk/*.apk
+      - build/app/outputs/flutter-apk
